@@ -70,7 +70,8 @@ intents = [
   {"name": "ReadListIntent", "slots": [slot("list", "ListName")],
    "samples": expand("what's on (the |my |our |){list}( list|)", "what is on (the |my |our |){list}( list|)",
                      "(read|tell me) (the |my |our |){list}( list|)", "what do we need from {list}", "what's on (the |our |)list",
-                     "what (lists|list) do (we|i) have", "read (my|our) lists")},
+                     "what (lists|list) do (we|i) have", "which lists do (we|i) have", "read (my|our|all) lists",
+                     "(list|name|tell me) (my|our|all|all of my|all of our) lists", "what are (my|our|the) lists", "what lists are there")},
   {"name": "AddEventIntent", "slots": [slot("event", "EventPhrase"), slot("who", "Person"), slot("date", "AMAZON.DATE"),
                                         slot("time", "AMAZON.TIME"), slot("endTime", "AMAZON.TIME")],
    "samples": expand(
