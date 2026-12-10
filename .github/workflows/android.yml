@@ -28,7 +28,9 @@ jobs:
       - name: Unpack the signing key
         env:
           KEYSTORE_B64: ${{ secrets.ATOMIC_KEYSTORE_B64 }}
+          KEYSTORE_PW: ${{ secrets.ATOMIC_KEYSTORE_PASSWORD }}
         run: |
+          if [ -z "$KEYSTORE_PW" ]; then echo "::error::The ATOMIC_KEYSTORE_PASSWORD secret is missing (repo Settings → Secrets and variables → Actions)."; exit 1; fi
           if [ -z "$KEYSTORE_B64" ]; then echo "::error::The ATOMIC_KEYSTORE_B64 and ATOMIC_KEYSTORE_PASSWORD secrets are missing (repo Settings → Secrets and variables → Actions)."; exit 1; fi
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/atomic.jks"
           echo "ATOMIC_KEYSTORE_FILE=$RUNNER_TEMP/atomic.jks" >> "$GITHUB_ENV"
