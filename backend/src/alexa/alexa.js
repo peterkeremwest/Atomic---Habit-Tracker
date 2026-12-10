@@ -247,7 +247,7 @@ export function makeHandler({ ddb, table, skillId, tz = 'America/Los_Angeles', f
     async RemoveFromListIntent(s, home, today, quiet = false) {
       const found = await findList(home, s.list), lists = found.lists;
       const named = s.list ? found.list : null; // no list said: look on every list
-      if (s.list && !named) return reply(`I couldn't find a list called ${s.list}.`);
+      if (s.list && !named) { const names = lists.filter(l => !l.done).map(l => l.title); return reply(`I couldn't find a list called ${s.list}.${names.length ? ' Your lists are ' + sayList(names) + '.' : ''}`); }
       const search = named ? [named] : lists.filter(l => !l.done);
       let hit = null, top = 0;
       for (const l of search) {
@@ -274,7 +274,7 @@ export function makeHandler({ ddb, table, skillId, tz = 'America/Los_Angeles', f
       const { list, lists } = await findList(home, s.list);
       if (!list) {
         const names = lists.filter(l => !l.done).map(l => l.title);
-        return reply(names.length ? `Your lists are ${sayList(names)}.` : "You don't have any lists yet.");
+        return reply((s.list ? `I couldn't find a list called ${s.list}. ` : '') + (names.length ? `Your lists are ${sayList(names)}.` : "You don't have any lists yet."));
       }
       const items = await openItems(list);
       if (!items.length) return reply(`${cap(listName(list))} is empty.`);
