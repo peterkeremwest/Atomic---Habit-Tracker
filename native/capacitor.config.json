@@ -1,0 +1,12 @@
+{
+  "appId": "dev.atomicapp.fridge",
+  "appName": "Atomic Fridge",
+  "webDir": "www",
+  "server": {
+    "url": "https://app.atomicapp.workers.dev/",
+    "allowNavigation": ["app.atomicapp.workers.dev"]
+  },
+  "appendUserAgent": "AtomicFridge/1",
+  "backgroundColor": "#050b1d",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false }
+}

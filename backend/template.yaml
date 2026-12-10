@@ -4,7 +4,8 @@ Description: >
   Atomic back office (v0.2.5). One stack holds everything Atomic needs in AWS:
   its own badge reader on Forge's shared Cognito badge office, a DynamoDB filing
   cabinet, an HTTP API front desk with the Cognito bouncer, one data clerk (Lambda),
-  a second clerk for lists shared between two people (v0.2.5), plus the safety nets:
+  a second clerk for lists shared between two people (v0.2.5),
+  an Alexa clerk for the "fridge board" voice skill (v0.3.0), plus the safety nets:
   a monthly budget alarm, error alarms and 30-day logs.
 
 Parameters:
@@ -24,9 +25,23 @@ Parameters:
     Type: Number
     Default: 5
     Description: Email a warning when this AWS account's monthly bill reaches 80% of this (actual) or 100% (forecast).
+  AlexaSkillId:
+    Type: String
+    Default: ''
+    Description: The "fridge board" Alexa skill's id (amzn1.ask.skill....). Leave empty and the Alexa clerk isn't created.
+  AlexaOwnerEmail:
+    Type: String
+    Default: ''
+    Description: The Atomic login whose household the Alexa skill changes (the owner plus whoever shares their lists).
+  HouseholdTimeZone:
+    Type: String
+    Default: America/Los_Angeles
+    Description: What "today" and "tomorrow" mean for the Alexa skill.
 
 Conditions:
   HasAlertEmail: !Not [!Equals [!Ref AlertEmail, '']]
+  HasAlexaSkill: !Not [!Equals [!Ref AlexaSkillId, '']]
+  HasAlexaAlarm: !And [!Condition HasAlertEmail, !Condition HasAlexaSkill]
 
 Globals:
   Function:
@@ -151,11 +166,51 @@ Resources:
         PostSharedItems:
           Type: HttpApi
           Properties: { ApiId: !Ref HttpApi, Path: /shared/items/batch, Method: POST }
+        GetHousehold:                       # v0.3.0: the fridge board reads the other person's items (if they allow it)
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /shared/household, Method: GET }
+        PostHouseholdShare:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /shared/household/share, Method: POST }
 
   SharedFunctionLogs:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub /aws/lambda/${SharedFunction}
+      RetentionInDays: 30
+
+  # ---------- the Alexa clerk (v0.3.0): voice commands from the "atomic base" skill ----------
+  AlexaFunction:
+    Type: AWS::Serverless::Function
+    Condition: HasAlexaSkill
+    Properties:
+      CodeUri: src/alexa/
+      Handler: alexa.handler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref AtomicTable
+          SKILL_ID: !Ref AlexaSkillId
+          OWNER_EMAIL: !Ref AlexaOwnerEmail
+          USER_POOL_ID: !Ref CognitoUserPoolId
+          TIME_ZONE: !Ref HouseholdTimeZone
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AtomicTable
+        - Statement:                        # look up the owner's user id by email, nothing else in the user pool
+            - Effect: Allow
+              Action: cognito-idp:ListUsers
+              Resource: !Sub arn:aws:cognito-idp:${AWS::Region}:${AWS::AccountId}:userpool/${CognitoUserPoolId}
+      Events:
+        FridgeBoardSkill:
+          Type: AlexaSkill                  # only this one skill may call the function
+          Properties:
+            SkillId: !Ref AlexaSkillId
+
+  AlexaFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Condition: HasAlexaSkill
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AlexaFunction}
       RetentionInDays: 30
 
   # ---------- how it's reported on: alarms ----------
@@ -199,6 +254,22 @@ Resources:
       TreatMissingData: notBreaching
       AlarmActions: [!Ref AlertTopic]
 
+  AlexaErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Condition: HasAlexaAlarm
+    Properties:
+      AlarmDescription: Atomic's Alexa clerk failed at least 3 times in 5 minutes.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{ Name: FunctionName, Value: !Ref AlexaFunction }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 3
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+
   MonthlyBudget:
     Type: AWS::Budgets::Budget
     Condition: HasAlertEmail
@@ -223,3 +294,7 @@ Outputs:
     Value: !Ref AtomicUserPoolClient
   TableName:
     Value: !Ref AtomicTable
+  AlexaFunctionArn:
+    Condition: HasAlexaSkill
+    Description: Paste into the Alexa developer console (Build → Endpoint → AWS Lambda ARN → Default Region).
+    Value: !GetAtt AlexaFunction.Arn

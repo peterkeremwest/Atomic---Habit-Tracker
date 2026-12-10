@@ -35,14 +35,16 @@ export function sharedCard(l) {
 // plain words for whatever went wrong
 const plain = e => e.fromClerk ? e.message : e.message === 'you need to be online for this' ? e.message : "couldn't reach the back office. try again in a moment";
 
-export function openSharedMenu(id) {
+// opts (v0.2.9, the cleaning schedule): extra = [[key, label, fn]] rows on top; board = hide the plain-list rows
+export function openSharedMenu(id, opts = {}) {
   const l = Shared.listById(id);
   if (!l) return;
   const other = Shared.partnerOf(l);
-  const rows = [];
-  if (!other) rows.push(['invite', 'Invite someone to this list']);
-  rows.push(['rename', 'Rename'], ['link', l.link ? 'Change or remove link' : 'Add a link']);
-  if (Shared.itemsOf(id).some(i => i.done)) rows.push(['clear', 'Remove checked items']);
+  const rows = (opts.extra || []).map(([x, label]) => [x, label]);
+  if (!other) rows.push(['invite', opts.board ? 'Invite the other person' : 'Invite someone to this list']);
+  rows.push(['rename', 'Rename']);
+  if (!opts.board) rows.push(['link', l.link ? 'Change or remove link' : 'Add a link']);
+  if (!opts.board && Shared.itemsOf(id).some(i => i.done)) rows.push(['clear', 'Remove checked items']);
   rows.push(['leave', 'Leave this list'], ['delete', other ? `Delete for both of us` : 'Delete']);
   openSheet(`<h2>${esc(l.title)}</h2>
     <p class="dim" style="margin:-6px 0 8px;font-size:13px">${other ? 'shared with ' + esc(other.name) : 'only you are on this list so far'}</p>
@@ -50,6 +52,8 @@ export function openSharedMenu(id) {
     root.querySelector('.menu').addEventListener('click', async e => {
       const x = e.target.closest('button')?.dataset.x;
       if (!x) return;
+      const ex = (opts.extra || []).find(r => r[0] === x);
+      if (ex) return ex[2]();
       if (x === 'invite') return openInvite(l);
       if (x === 'rename') return openRename(l);
       if (x === 'link') return openLinkSheet({ title: l.title, current: l.link || '', onSave: async url => { await A.undoable('slink', () => Shared.setLink(l.id, url)); toast(url ? 'link saved' : 'link removed', { undo: true }); } });

@@ -97,6 +97,30 @@ export async function leaveList(listId) {
   await Shared.dropLists([listId]);
 }
 
+// ----- v0.3.0: the household board -----
+// The other person's to-dos, events, habits and checklists, if they allowed it (read only, kept in memory and
+// in this browser so the board still shows them offline). Called by the board every minute.
+const HKEY = 'atomic.household';
+export function cachedHousehold() {
+  if (S.household === undefined) { try { S.household = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch { S.household = null; } }
+  return S.household;
+}
+export async function fetchHousehold() {
+  if (!cloudReady() || !auth.signedIn() || !navigator.onLine) return false;
+  try {
+    const res = await api('GET', '/shared/household');
+    S.household = { at: Date.now(), sharing: !!res.sharing, people: res.people || [] };
+    try { localStorage.setItem(HKEY, JSON.stringify(S.household)); } catch { /* storage blocked */ }
+    return true;
+  } catch (err) { if (err.status === 404 && !err.fromClerk) return false; throw err; } // back office not updated yet
+}
+// your own switch: may the board (signed in as the other person) show your items
+export async function setHouseholdShare(on) {
+  needOnline();
+  const res = await api('POST', '/shared/household/share', { on: !!on });
+  return !!res.sharing;
+}
+
 async function pull() {
   const since = await db.getMeta('syncCursor', null);
   const res = await api('GET', '/data' + (since ? '?since=' + encodeURIComponent(since) : ''));

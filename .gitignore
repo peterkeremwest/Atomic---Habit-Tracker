@@ -6,3 +6,6 @@ node_modules/
 backend/.aws-sam/
 .DS_Store
 Thumbs.db
+
+# the tablet app's signing key (kept on this PC only; GitHub gets it as a secret)
+native/signing/

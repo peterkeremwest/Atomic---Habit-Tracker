@@ -10,8 +10,10 @@ import * as auth from './auth.js';
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
 export const me = () => auth.user()?.sub || null;
 export const listById = id => S.slists.find(l => l.id === id);
-export const liveLists = () => S.slists.filter(l => !l.deletedAt).sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
-export const itemsOf = listId => S.sitems.filter(i => i.listId === listId && !i.deletedAt).sort(byOrder);
+// a cleaning schedule (v0.2.9) is a shared list too, but it has its own screen, so it's left out of the SHARED section
+export const isBoard = listId => S.sitems.some(i => i.listId === listId && i.kind === 'board' && !i.deletedAt);
+export const liveLists = () => S.slists.filter(l => !l.deletedAt && !isBoard(l.id)).sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
+export const itemsOf = listId => S.sitems.filter(i => i.listId === listId && !i.deletedAt && !i.kind).sort(byOrder);
 export const partnerOf = list => (list.members || []).find(m => m.sub !== me()) || null;
 export const whoChecked = (list, item) => item.doneBy === me() ? 'you' : ((list.members || []).find(m => m.sub === item.doneBy)?.name || 'them');
 export function defaultName() {
@@ -72,10 +74,15 @@ export const deleteList = id => { const l = listById(id); return l && save('slis
 // changing "your name" re-sends every list so the other person sees the new name
 export async function touchLists() { for (const l of liveLists()) await save('slists', { ...l }); }
 
+// v0.2.9: what the shared-list clerk can do ('chores' = it keeps cleaning-schedule details), as it said on the last sync
+export async function loadFeatures() { S.sharedFeatures = await db.getMeta('sharedFeatures', []); }
+export const canChores = () => (S.sharedFeatures || []).includes('chores');
+
 // ---------- cloud side: records arriving from the back office ----------
 // The lists you belong to are decided by the cloud; anything it no longer lists (you left, or were removed) is dropped here.
 export async function applyRemote(res) {
   let n = 0;
+  if (Array.isArray(res.features)) { S.sharedFeatures = res.features; await db.setMeta('sharedFeatures', res.features); }
   const lists = [];
   for (const r of res.lists || []) {
     const cur = S.slists.find(l => l.id === r.id);

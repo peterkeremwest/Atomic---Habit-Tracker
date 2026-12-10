@@ -1,0 +1,51 @@
+# Builds Atomic Fridge, the Android tablet app (native/), and publishes it at a fixed link:
+#   https://github.com/peterkeremwest/Atomic---Habit-Tracker/releases/download/android-latest/atomic-fridge.apk
+# It runs when the tablet app's files change, or by hand (Actions tab → "Android tablet app" → Run workflow).
+# The website itself is still published by Cloudflare; the app shows the live site, so most updates
+# reach the tablet without a new app build.
+name: Android tablet app
+on:
+  push:
+    branches: [main]
+    paths: ['native/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write   # to publish the app file on the Releases page
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: native/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - name: Install Capacitor
+        working-directory: native
+        run: npm ci && npx cap sync android
+      - name: Unpack the signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ATOMIC_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "::error::The ATOMIC_KEYSTORE_B64 and ATOMIC_KEYSTORE_PASSWORD secrets are missing (repo Settings → Secrets and variables → Actions)."; exit 1; fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/atomic.jks"
+          echo "ATOMIC_KEYSTORE_FILE=$RUNNER_TEMP/atomic.jks" >> "$GITHUB_ENV"
+      - name: Build the app
+        working-directory: native/android
+        env:
+          ATOMIC_KEYSTORE_PASSWORD: ${{ secrets.ATOMIC_KEYSTORE_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/atomic-fridge.apk"
+      - name: Publish it
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Atomic Fridge (tablet app)
+          make_latest: false
+          body: |
+            The Android tablet app for Atomic's fridge board. On the tablet, open this page and tap atomic-fridge.apk to install or update.
+            Build ${{ github.run_number }} from ${{ github.sha }}.
+          files: ${{ runner.temp }}/atomic-fridge.apk

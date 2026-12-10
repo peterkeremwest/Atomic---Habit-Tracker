@@ -35,7 +35,11 @@ function sharing() {
     <label for="sharedName">YOUR NAME IN SHARED LISTS</label>
     <input class="field" id="sharedName" data-action="sharedname" maxlength="30" autocomplete="off" placeholder="${esc(Shared.defaultName())}" value="${esc(S.settings.sharedName || '')}">
     <div class="kv"><span>shared lists</span><span>${Shared.liveLists().length}</span></div>
-    <div class="actions" style="justify-content:flex-start"><button class="btn solid vt" data-action="joinshared">JOIN WITH A CODE</button></div>`;
+    <div class="actions" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn solid vt" data-action="joinshared">JOIN WITH A CODE</button><button class="btn vt" data-action="gocleaning">CLEANING SCHEDULE ▶</button></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" data-action="boardshare" ${S.settings.boardShare ? 'checked' : ''}><span>SHOW MY TO-DOS, EVENTS, HABITS AND CHECKLISTS ON THE FRIDGE BOARD</span></label>
+    <p class="dim" style="font-size:13px">the board is signed in to one account. turn this on so the person you share lists with sees your day on it too (it can't change your items, only show them). notes and expense lists stay private.</p>
+    <p class="dim" style="font-size:13px">on the tablet on the fridge: show the household board here full screen, sideways, instead of the phone screens.</p>
+    <div class="actions" style="justify-content:flex-start"><button class="btn vt" data-action="boardon">USE THIS DEVICE AS THE FRIDGE BOARD ▶</button></div>`;
 }
 
 export function render({ canInstall }) {

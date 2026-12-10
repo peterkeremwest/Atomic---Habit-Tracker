@@ -4,6 +4,7 @@ import * as M from '../model.js';
 import { esc, foldSection, linkify, linkChip, itemText, itemBox } from '../ui.js';
 import * as Shared from '../shared.js';
 import { sharedCard } from './shared.js';
+import { todaySection as cleaningSection } from './cleaning.js';
 
 const MARK = { done: '✓', met: '✓', partial: '~', skipped: '–' };
 
@@ -167,7 +168,7 @@ export function noteCard(n, { drag = true, where = 'today' } = {}) {
 }
 
 const SECTIONS = [
-  ['focus', 'FOCUS'], ['schedule', 'SCHEDULE'], ['daily', 'DAILY'], ['weekly', 'WEEKLY'], ['monthly', 'MONTHLY'], ['once', 'ONE-TIME'], ['ongoing', 'ONGOING'], ['list', 'LISTS'], ['shared', 'SHARED'], ['expense', 'EXPENSES'], ['note', 'NOTES'],
+  ['focus', 'FOCUS'], ['schedule', 'SCHEDULE'], ['daily', 'DAILY'], ['weekly', 'WEEKLY'], ['monthly', 'MONTHLY'], ['once', 'ONE-TIME'], ['ongoing', 'ONGOING'], ['list', 'LISTS'], ['shared', 'SHARED'], ['cleaning', 'CLEANING'], ['expense', 'EXPENSES'], ['note', 'NOTES'],
 ];
 
 export function renderTop() { return dayNav(S.ui.date); }
@@ -207,6 +208,9 @@ export function render({ just } = {}) {
   for (const a of shown) bySection.get(a.focusOn === k && a.kind !== 'block' && a.kind !== 'note' ? 'focus' : M.frequency(a)).push(a);
   // lists shared with another person: on Today and later days, not under a category or energy filter
   if (!filterEl && !lowOnly && k >= real) bySection.set('shared', Shared.liveLists());
+  // v0.2.9: the cleaning schedule's chores for this day (yours to check, plus how the other person is doing)
+  const cleaning = !filterEl && !lowOnly ? cleaningSection(k) : null;
+  if (cleaning) bySection.set('cleaning', [cleaning]);
   bySection.get('schedule').sort((x, y) => x.start.localeCompare(y.start));
   const clash = M.clashes(bySection.get('schedule'));
 
@@ -214,10 +218,11 @@ export function render({ just } = {}) {
   const body = SECTIONS.filter(([key]) => bySection.get(key).length || (key === 'ongoing' && finishedOngoing)).map(([key, label]) => {
     const list = bySection.get(key);
     const n = key === 'schedule' ? list.length
+      : key === 'cleaning' ? list[0].count
       : key === 'expense' ? `${M.fmtMoney(list.reduce((t, a) => t + M.expenseTotal(a), 0))} total`
       : key === 'note' || key === 'shared' ? list.length : `${list.filter(a => ['done', 'met'].includes(M.statusFor(a, logsFor(a.id), k))).length} of ${list.length}`;
     let rows = list.map(a => key === 'schedule' ? blockRow(a, k, clash.get(a.id))
-      : key === 'shared' ? sharedCard(a) : a.kind === 'note' ? noteCard(a) : a.kind === 'list' ? listCard(a, k, just) : a.kind === 'expense' ? expenseCard(a, k, just) : atomRow(a, k, { just })).join('');
+      : key === 'shared' ? sharedCard(a) : key === 'cleaning' ? a.html : a.kind === 'note' ? noteCard(a) : a.kind === 'list' ? listCard(a, k, just) : a.kind === 'expense' ? expenseCard(a, k, just) : atomRow(a, k, { just })).join('');
     if (key === 'ongoing' && k === real) {
       if (finishedOngoing) rows += `<button class="btn vt moveleft" data-action="ongoingdone">${showDone ? 'HIDE FINISHED ONES' : `SHOW ${finishedOngoing} FINISHED`}</button>`;
     }
@@ -229,7 +234,7 @@ export function render({ just } = {}) {
     return foldSection('today:' + key, title, n, rows, S.ui.folded.has('today:' + key));
   }).join('');
 
-  const nothingAtAll = !live(S.atoms).length && !bySection.get('shared').length;
+  const nothingAtAll = !live(S.atoms).length && !bySection.get('shared').length && !cleaning;
   return `
     <div class="progress" aria-label="${doneN} of ${counted.length} done">
       <div class="bar"><i style="width:${pct}%"></i></div>

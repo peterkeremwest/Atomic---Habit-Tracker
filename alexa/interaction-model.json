@@ -1,0 +1,1659 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "atomic base",
+      "intents": [
+        {
+          "name": "AddTaskIntent",
+          "slots": [
+            {
+              "name": "task",
+              "type": "TaskPhrase"
+            },
+            {
+              "name": "who",
+              "type": "Person"
+            },
+            {
+              "name": "date",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "add {task} for {who}",
+            "add {task} to {who}",
+            "add {task} for {who} {date}",
+            "add {task} to {who} {date}",
+            "add {task} for {who} on {date}",
+            "add {task} for {who} by {date}",
+            "add {task} for {who} for {date}",
+            "add {task} to {who} on {date}",
+            "add {task} to {who} by {date}",
+            "add {task} to {who} for {date}",
+            "add {task} to {who} to do list",
+            "add {task} to {who} todo list",
+            "add {task} to {who} task list",
+            "add {task} to {who} tasks list",
+            "add {task} to {who} to do list for {date}",
+            "add {task} to {who} to do list on {date}",
+            "add {task} to {who} to do list by {date}",
+            "add {task} to {who} todo list for {date}",
+            "add {task} to {who} todo list on {date}",
+            "add {task} to {who} todo list by {date}",
+            "add {task} to {who} task list for {date}",
+            "add {task} to {who} task list on {date}",
+            "add {task} to {who} task list by {date}",
+            "add {task} to {who} tasks list for {date}",
+            "add {task} to {who} tasks list on {date}",
+            "add {task} to {who} tasks list by {date}",
+            "add a task for {who} to {task}",
+            "add a task to {who} to {task}",
+            "add a to do for {who} to {task}",
+            "add a to do to {who} to {task}",
+            "add a task {task} for {who}",
+            "add a task {task} to {who}",
+            "add a to do {task} for {who}",
+            "add a to do {task} to {who}",
+            "remind {who} to {task}",
+            "remind {who} to {task} {date}",
+            "remind {who} to {task} on {date}",
+            "remind {who} to {task} by {date}",
+            "tell {who} to {task}",
+            "ask {who} to {task}",
+            "{who} needs to {task}",
+            "{who} need to {task}",
+            "{who} needs to {task} {date}",
+            "{who} need to {task} {date}",
+            "add a task {task}",
+            "add a to do {task}",
+            "new task {task}",
+            "new to do {task}",
+            "add the task {task}",
+            "add task {task}"
+          ]
+        },
+        {
+          "name": "CompleteTaskIntent",
+          "slots": [
+            {
+              "name": "task",
+              "type": "TaskPhrase"
+            },
+            {
+              "name": "who",
+              "type": "Person"
+            }
+          ],
+          "samples": [
+            "mark {task} as done",
+            "mark {task} as complete",
+            "mark {task} as finished",
+            "mark {task} as off",
+            "mark {task} as",
+            "mark {task} done",
+            "mark {task} complete",
+            "mark {task} finished",
+            "mark {task} off",
+            "mark {task}",
+            "check off {task} as done",
+            "check off {task} as complete",
+            "check off {task} as finished",
+            "check off {task} as off",
+            "check off {task} as",
+            "check off {task} done",
+            "check off {task} complete",
+            "check off {task} finished",
+            "check off {task} off",
+            "check off {task}",
+            "tick off {task} as done",
+            "tick off {task} as complete",
+            "tick off {task} as finished",
+            "tick off {task} as off",
+            "tick off {task} as",
+            "tick off {task} done",
+            "tick off {task} complete",
+            "tick off {task} finished",
+            "tick off {task} off",
+            "tick off {task}",
+            "mark {who} {task} as done",
+            "mark {who} {task} as complete",
+            "mark {who} {task} as",
+            "mark {who} {task} done",
+            "mark {who} {task} complete",
+            "mark {who} {task}",
+            "check off {who} {task} as done",
+            "check off {who} {task} as complete",
+            "check off {who} {task} as",
+            "check off {who} {task} done",
+            "check off {who} {task} complete",
+            "check off {who} {task}",
+            "{task} is done",
+            "{who} did {task}",
+            "{who} finished {task}",
+            "{who} has done {task}",
+            "i did {task}",
+            "i finished {task}",
+            "we did {task}",
+            "we finished {task}",
+            "complete the task {task}",
+            "complete {task}",
+            "finish the task {task}",
+            "finish {task}"
+          ]
+        },
+        {
+          "name": "AddToListIntent",
+          "slots": [
+            {
+              "name": "item",
+              "type": "ItemPhrase"
+            },
+            {
+              "name": "list",
+              "type": "ListName"
+            }
+          ],
+          "samples": [
+            "add {item} to the {list} list",
+            "add {item} to the {list}",
+            "add {item} to my {list} list",
+            "add {item} to my {list}",
+            "add {item} to our {list} list",
+            "add {item} to our {list}",
+            "add {item} to {list} list",
+            "add {item} to {list}",
+            "add {item} on the {list} list",
+            "add {item} on the {list}",
+            "add {item} on my {list} list",
+            "add {item} on my {list}",
+            "add {item} on our {list} list",
+            "add {item} on our {list}",
+            "add {item} on {list} list",
+            "add {item} on {list}",
+            "put {item} to the {list} list",
+            "put {item} to the {list}",
+            "put {item} to my {list} list",
+            "put {item} to my {list}",
+            "put {item} to our {list} list",
+            "put {item} to our {list}",
+            "put {item} to {list} list",
+            "put {item} to {list}",
+            "put {item} on the {list} list",
+            "put {item} on the {list}",
+            "put {item} on my {list} list",
+            "put {item} on my {list}",
+            "put {item} on our {list} list",
+            "put {item} on our {list}",
+            "put {item} on {list} list",
+            "put {item} on {list}",
+            "we need {item}",
+            "we are out of {item}",
+            "we ran out of {item}",
+            "we are low on {item}",
+            "we're out of {item}",
+            "add {item} to the shopping list",
+            "add {item} to the grocery list",
+            "add {item} to our shopping list",
+            "add {item} to our grocery list",
+            "add {item} to shopping list",
+            "add {item} to grocery list",
+            "add {item} on the shopping list",
+            "add {item} on the grocery list",
+            "add {item} on our shopping list",
+            "add {item} on our grocery list",
+            "add {item} on shopping list",
+            "add {item} on grocery list",
+            "put {item} to the shopping list",
+            "put {item} to the grocery list",
+            "put {item} to our shopping list",
+            "put {item} to our grocery list",
+            "put {item} to shopping list",
+            "put {item} to grocery list",
+            "put {item} on the shopping list",
+            "put {item} on the grocery list",
+            "put {item} on our shopping list",
+            "put {item} on our grocery list",
+            "put {item} on shopping list",
+            "put {item} on grocery list",
+            "add {item} to the {list} list too",
+            "add {item} to my {list} list too",
+            "add {item} to our {list} list too",
+            "add {item} to {list} list too",
+            "add {item} on the {list} list too",
+            "add {item} on my {list} list too",
+            "add {item} on our {list} list too",
+            "add {item} on {list} list too",
+            "put {item} to the {list} list too",
+            "put {item} to my {list} list too",
+            "put {item} to our {list} list too",
+            "put {item} to {list} list too",
+            "put {item} on the {list} list too",
+            "put {item} on my {list} list too",
+            "put {item} on our {list} list too",
+            "put {item} on {list} list too"
+          ]
+        },
+        {
+          "name": "RemoveFromListIntent",
+          "slots": [
+            {
+              "name": "item",
+              "type": "ItemPhrase"
+            },
+            {
+              "name": "list",
+              "type": "ListName"
+            }
+          ],
+          "samples": [
+            "remove {item} from the {list} list",
+            "remove {item} from the {list}",
+            "remove {item} from my {list} list",
+            "remove {item} from my {list}",
+            "remove {item} from our {list} list",
+            "remove {item} from our {list}",
+            "remove {item} from {list} list",
+            "remove {item} from {list}",
+            "remove {item} off the {list} list",
+            "remove {item} off the {list}",
+            "remove {item} off my {list} list",
+            "remove {item} off my {list}",
+            "remove {item} off our {list} list",
+            "remove {item} off our {list}",
+            "remove {item} off {list} list",
+            "remove {item} off {list}",
+            "delete {item} from the {list} list",
+            "delete {item} from the {list}",
+            "delete {item} from my {list} list",
+            "delete {item} from my {list}",
+            "delete {item} from our {list} list",
+            "delete {item} from our {list}",
+            "delete {item} from {list} list",
+            "delete {item} from {list}",
+            "delete {item} off the {list} list",
+            "delete {item} off the {list}",
+            "delete {item} off my {list} list",
+            "delete {item} off my {list}",
+            "delete {item} off our {list} list",
+            "delete {item} off our {list}",
+            "delete {item} off {list} list",
+            "delete {item} off {list}",
+            "take {item} from the {list} list",
+            "take {item} from the {list}",
+            "take {item} from my {list} list",
+            "take {item} from my {list}",
+            "take {item} from our {list} list",
+            "take {item} from our {list}",
+            "take {item} from {list} list",
+            "take {item} from {list}",
+            "take {item} off the {list} list",
+            "take {item} off the {list}",
+            "take {item} off my {list} list",
+            "take {item} off my {list}",
+            "take {item} off our {list} list",
+            "take {item} off our {list}",
+            "take {item} off {list} list",
+            "take {item} off {list}",
+            "cross {item} from the {list} list",
+            "cross {item} from the {list}",
+            "cross {item} from my {list} list",
+            "cross {item} from my {list}",
+            "cross {item} from our {list} list",
+            "cross {item} from our {list}",
+            "cross {item} from {list} list",
+            "cross {item} from {list}",
+            "cross {item} off the {list} list",
+            "cross {item} off the {list}",
+            "cross {item} off my {list} list",
+            "cross {item} off my {list}",
+            "cross {item} off our {list} list",
+            "cross {item} off our {list}",
+            "cross {item} off {list} list",
+            "cross {item} off {list}",
+            "remove {item}",
+            "delete {item}",
+            "cross off {item}",
+            "take {item} off the list",
+            "take {item} off my list",
+            "take {item} off our list",
+            "take {item} off list",
+            "cross {item} off the list",
+            "cross {item} off my list",
+            "cross {item} off our list",
+            "cross {item} off list",
+            "we got {item}",
+            "we have {item}",
+            "we bought {item}",
+            "i got the {item}",
+            "i have the {item}",
+            "i bought the {item}",
+            "we got the {item}",
+            "we have the {item}",
+            "we bought the {item}"
+          ]
+        },
+        {
+          "name": "ReadListIntent",
+          "slots": [
+            {
+              "name": "list",
+              "type": "ListName"
+            }
+          ],
+          "samples": [
+            "what's on the {list} list",
+            "what's on the {list}",
+            "what's on my {list} list",
+            "what's on my {list}",
+            "what's on our {list} list",
+            "what's on our {list}",
+            "what's on {list} list",
+            "what's on {list}",
+            "what is on the {list} list",
+            "what is on the {list}",
+            "what is on my {list} list",
+            "what is on my {list}",
+            "what is on our {list} list",
+            "what is on our {list}",
+            "what is on {list} list",
+            "what is on {list}",
+            "read the {list} list",
+            "read the {list}",
+            "read my {list} list",
+            "read my {list}",
+            "read our {list} list",
+            "read our {list}",
+            "read {list} list",
+            "read {list}",
+            "tell me the {list} list",
+            "tell me the {list}",
+            "tell me my {list} list",
+            "tell me my {list}",
+            "tell me our {list} list",
+            "tell me our {list}",
+            "tell me {list} list",
+            "tell me {list}",
+            "what do we need from {list}",
+            "what's on the list",
+            "what's on our list",
+            "what's on list",
+            "what lists do we have",
+            "what lists do i have",
+            "what list do we have",
+            "what list do i have",
+            "read my lists",
+            "read our lists"
+          ]
+        },
+        {
+          "name": "AddEventIntent",
+          "slots": [
+            {
+              "name": "event",
+              "type": "EventPhrase"
+            },
+            {
+              "name": "who",
+              "type": "Person"
+            },
+            {
+              "name": "date",
+              "type": "AMAZON.DATE"
+            },
+            {
+              "name": "time",
+              "type": "AMAZON.TIME"
+            },
+            {
+              "name": "endTime",
+              "type": "AMAZON.TIME"
+            }
+          ],
+          "samples": [
+            "add {event} on {date} at {time}",
+            "add {event} for {date} at {time}",
+            "schedule {event} on {date} at {time}",
+            "schedule {event} for {date} at {time}",
+            "put {event} on {date} at {time}",
+            "put {event} for {date} at {time}",
+            "book {event} on {date} at {time}",
+            "book {event} for {date} at {time}",
+            "add {event} {date} at {time}",
+            "schedule {event} {date} at {time}",
+            "put {event} {date} at {time}",
+            "book {event} {date} at {time}",
+            "add {event} on {date} at {time} for {who}",
+            "add {event} on {date} at {time} with {who}",
+            "add {event} for {date} at {time} for {who}",
+            "add {event} for {date} at {time} with {who}",
+            "schedule {event} on {date} at {time} for {who}",
+            "schedule {event} on {date} at {time} with {who}",
+            "schedule {event} for {date} at {time} for {who}",
+            "schedule {event} for {date} at {time} with {who}",
+            "put {event} on {date} at {time} for {who}",
+            "put {event} on {date} at {time} with {who}",
+            "put {event} for {date} at {time} for {who}",
+            "put {event} for {date} at {time} with {who}",
+            "book {event} on {date} at {time} for {who}",
+            "book {event} on {date} at {time} with {who}",
+            "book {event} for {date} at {time} for {who}",
+            "book {event} for {date} at {time} with {who}",
+            "add {event} {date} at {time} for {who}",
+            "add {event} {date} at {time} with {who}",
+            "schedule {event} {date} at {time} for {who}",
+            "schedule {event} {date} at {time} with {who}",
+            "put {event} {date} at {time} for {who}",
+            "put {event} {date} at {time} with {who}",
+            "book {event} {date} at {time} for {who}",
+            "book {event} {date} at {time} with {who}",
+            "add {event} at {time} on {date} for {who}",
+            "add {event} at {time} on {date} with {who}",
+            "add {event} at {time} for {date} for {who}",
+            "add {event} at {time} for {date} with {who}",
+            "schedule {event} at {time} on {date} for {who}",
+            "schedule {event} at {time} on {date} with {who}",
+            "schedule {event} at {time} for {date} for {who}",
+            "schedule {event} at {time} for {date} with {who}",
+            "put {event} at {time} on {date} for {who}",
+            "put {event} at {time} on {date} with {who}",
+            "put {event} at {time} for {date} for {who}",
+            "put {event} at {time} for {date} with {who}",
+            "book {event} at {time} on {date} for {who}",
+            "book {event} at {time} on {date} with {who}",
+            "book {event} at {time} for {date} for {who}",
+            "book {event} at {time} for {date} with {who}",
+            "add {event} at {time} for {who}",
+            "add {event} at {time} with {who}",
+            "schedule {event} at {time} for {who}",
+            "schedule {event} at {time} with {who}",
+            "put {event} at {time} for {who}",
+            "put {event} at {time} with {who}",
+            "book {event} at {time} for {who}",
+            "book {event} at {time} with {who}",
+            "add {event} at {time}",
+            "schedule {event} at {time}",
+            "put {event} at {time}",
+            "book {event} at {time}",
+            "add {event} at {time} {date}",
+            "schedule {event} at {time} {date}",
+            "put {event} at {time} {date}",
+            "book {event} at {time} {date}",
+            "add {event} on {date} from {time} to {endTime}",
+            "add {event} for {date} from {time} to {endTime}",
+            "schedule {event} on {date} from {time} to {endTime}",
+            "schedule {event} for {date} from {time} to {endTime}",
+            "put {event} on {date} from {time} to {endTime}",
+            "put {event} for {date} from {time} to {endTime}",
+            "book {event} on {date} from {time} to {endTime}",
+            "book {event} for {date} from {time} to {endTime}",
+            "add {event} {date} from {time} to {endTime}",
+            "schedule {event} {date} from {time} to {endTime}",
+            "put {event} {date} from {time} to {endTime}",
+            "book {event} {date} from {time} to {endTime}",
+            "add {event} on {date} from {time} to {endTime} for {who}",
+            "add {event} on {date} from {time} to {endTime} with {who}",
+            "add {event} for {date} from {time} to {endTime} for {who}",
+            "add {event} for {date} from {time} to {endTime} with {who}",
+            "schedule {event} on {date} from {time} to {endTime} for {who}",
+            "schedule {event} on {date} from {time} to {endTime} with {who}",
+            "schedule {event} for {date} from {time} to {endTime} for {who}",
+            "schedule {event} for {date} from {time} to {endTime} with {who}",
+            "put {event} on {date} from {time} to {endTime} for {who}",
+            "put {event} on {date} from {time} to {endTime} with {who}",
+            "put {event} for {date} from {time} to {endTime} for {who}",
+            "put {event} for {date} from {time} to {endTime} with {who}",
+            "book {event} on {date} from {time} to {endTime} for {who}",
+            "book {event} on {date} from {time} to {endTime} with {who}",
+            "book {event} for {date} from {time} to {endTime} for {who}",
+            "book {event} for {date} from {time} to {endTime} with {who}",
+            "add {event} from {time} to {endTime} for {who}",
+            "add {event} from {time} to {endTime} with {who}",
+            "schedule {event} from {time} to {endTime} for {who}",
+            "schedule {event} from {time} to {endTime} with {who}",
+            "put {event} from {time} to {endTime} for {who}",
+            "put {event} from {time} to {endTime} with {who}",
+            "book {event} from {time} to {endTime} for {who}",
+            "book {event} from {time} to {endTime} with {who}",
+            "add {event} from {time} to {endTime}",
+            "schedule {event} from {time} to {endTime}",
+            "put {event} from {time} to {endTime}",
+            "book {event} from {time} to {endTime}",
+            "add {event} on {date} for {who}",
+            "add {event} on {date} with {who}",
+            "add {event} for {date} for {who}",
+            "add {event} for {date} with {who}",
+            "schedule {event} on {date} for {who}",
+            "schedule {event} on {date} with {who}",
+            "schedule {event} for {date} for {who}",
+            "schedule {event} for {date} with {who}",
+            "put {event} on {date} for {who}",
+            "put {event} on {date} with {who}",
+            "put {event} for {date} for {who}",
+            "put {event} for {date} with {who}",
+            "book {event} on {date} for {who}",
+            "book {event} on {date} with {who}",
+            "book {event} for {date} for {who}",
+            "book {event} for {date} with {who}",
+            "add {event} on the calendar on {date}",
+            "add {event} on the calendar for {date}",
+            "add {event} to the calendar on {date}",
+            "add {event} to the calendar for {date}",
+            "schedule {event} on the calendar on {date}",
+            "schedule {event} on the calendar for {date}",
+            "schedule {event} to the calendar on {date}",
+            "schedule {event} to the calendar for {date}",
+            "put {event} on the calendar on {date}",
+            "put {event} on the calendar for {date}",
+            "put {event} to the calendar on {date}",
+            "put {event} to the calendar for {date}",
+            "add {event} on the calendar on {date} at {time}",
+            "add {event} on the calendar for {date} at {time}",
+            "add {event} to the calendar on {date} at {time}",
+            "add {event} to the calendar for {date} at {time}",
+            "schedule {event} on the calendar on {date} at {time}",
+            "schedule {event} on the calendar for {date} at {time}",
+            "schedule {event} to the calendar on {date} at {time}",
+            "schedule {event} to the calendar for {date} at {time}",
+            "put {event} on the calendar on {date} at {time}",
+            "put {event} on the calendar for {date} at {time}",
+            "put {event} to the calendar on {date} at {time}",
+            "put {event} to the calendar for {date} at {time}",
+            "add {event} on the calendar",
+            "add {event} to the calendar",
+            "schedule {event} on the calendar",
+            "schedule {event} to the calendar",
+            "put {event} on the calendar",
+            "put {event} to the calendar",
+            "add {event} on the calendar for {who}",
+            "add {event} on our calendar for {who}",
+            "add {event} on my calendar for {who}",
+            "add {event} to the calendar for {who}",
+            "add {event} to our calendar for {who}",
+            "add {event} to my calendar for {who}",
+            "schedule {event} on the calendar for {who}",
+            "schedule {event} on our calendar for {who}",
+            "schedule {event} on my calendar for {who}",
+            "schedule {event} to the calendar for {who}",
+            "schedule {event} to our calendar for {who}",
+            "schedule {event} to my calendar for {who}",
+            "put {event} on the calendar for {who}",
+            "put {event} on our calendar for {who}",
+            "put {event} on my calendar for {who}",
+            "put {event} to the calendar for {who}",
+            "put {event} to our calendar for {who}",
+            "put {event} to my calendar for {who}",
+            "{who} has {event} on {date} at {time}",
+            "{who} has {event} {date} at {time}",
+            "{who} have {event} on {date} at {time}",
+            "{who} have {event} {date} at {time}",
+            "{who} has {event} at {time}",
+            "{who} have {event} at {time}",
+            "add an event {event}",
+            "add an appointment {event}",
+            "new event {event}",
+            "new appointment {event}",
+            "create an event {event}",
+            "create an appointment {event}",
+            "add an event {event} on {date}",
+            "add an event {event} for {date}",
+            "add an appointment {event} on {date}",
+            "add an appointment {event} for {date}",
+            "new event {event} on {date}",
+            "new event {event} for {date}",
+            "new appointment {event} on {date}",
+            "new appointment {event} for {date}",
+            "create an event {event} on {date}",
+            "create an event {event} for {date}",
+            "create an appointment {event} on {date}",
+            "create an appointment {event} for {date}"
+          ]
+        },
+        {
+          "name": "MoveEventIntent",
+          "slots": [
+            {
+              "name": "event",
+              "type": "EventPhrase"
+            },
+            {
+              "name": "date",
+              "type": "AMAZON.DATE"
+            },
+            {
+              "name": "time",
+              "type": "AMAZON.TIME"
+            }
+          ],
+          "samples": [
+            "move the {event} to {date}",
+            "move my {event} to {date}",
+            "move our {event} to {date}",
+            "move {event} to {date}",
+            "reschedule the {event} to {date}",
+            "reschedule my {event} to {date}",
+            "reschedule our {event} to {date}",
+            "reschedule {event} to {date}",
+            "push the {event} to {date}",
+            "push my {event} to {date}",
+            "push our {event} to {date}",
+            "push {event} to {date}",
+            "change the {event} to {date}",
+            "change my {event} to {date}",
+            "change our {event} to {date}",
+            "change {event} to {date}",
+            "move the {event} to {time}",
+            "move my {event} to {time}",
+            "move our {event} to {time}",
+            "move {event} to {time}",
+            "reschedule the {event} to {time}",
+            "reschedule my {event} to {time}",
+            "reschedule our {event} to {time}",
+            "reschedule {event} to {time}",
+            "push the {event} to {time}",
+            "push my {event} to {time}",
+            "push our {event} to {time}",
+            "push {event} to {time}",
+            "change the {event} to {time}",
+            "change my {event} to {time}",
+            "change our {event} to {time}",
+            "change {event} to {time}",
+            "move the {event} to {date} at {time}",
+            "move my {event} to {date} at {time}",
+            "move our {event} to {date} at {time}",
+            "move {event} to {date} at {time}",
+            "reschedule the {event} to {date} at {time}",
+            "reschedule my {event} to {date} at {time}",
+            "reschedule our {event} to {date} at {time}",
+            "reschedule {event} to {date} at {time}",
+            "push the {event} to {date} at {time}",
+            "push my {event} to {date} at {time}",
+            "push our {event} to {date} at {time}",
+            "push {event} to {date} at {time}",
+            "change the {event} to {date} at {time}",
+            "change my {event} to {date} at {time}",
+            "change our {event} to {date} at {time}",
+            "change {event} to {date} at {time}",
+            "move the {event} to {time} {date}",
+            "move my {event} to {time} {date}",
+            "move our {event} to {time} {date}",
+            "move {event} to {time} {date}",
+            "reschedule the {event} to {time} {date}",
+            "reschedule my {event} to {time} {date}",
+            "reschedule our {event} to {time} {date}",
+            "reschedule {event} to {time} {date}",
+            "push the {event} to {time} {date}",
+            "push my {event} to {time} {date}",
+            "push our {event} to {time} {date}",
+            "push {event} to {time} {date}",
+            "change the {event} to {time} {date}",
+            "change my {event} to {time} {date}",
+            "change our {event} to {time} {date}",
+            "change {event} to {time} {date}",
+            "move the {event}",
+            "move my {event}",
+            "move our {event}",
+            "move {event}",
+            "reschedule the {event}",
+            "reschedule my {event}",
+            "reschedule our {event}",
+            "reschedule {event}",
+            "change the {event}",
+            "change my {event}",
+            "change our {event}",
+            "change {event}",
+            "change the time of {event} to {time}",
+            "change the time for {event} to {time}",
+            "update the time of {event} to {time}",
+            "update the time for {event} to {time}",
+            "make the {event} at {time}",
+            "make the {event} start at {time}",
+            "make {event} at {time}",
+            "make {event} start at {time}",
+            "have the {event} at {time}",
+            "have the {event} start at {time}",
+            "have {event} at {time}",
+            "have {event} start at {time}",
+            "make the {event} on {date}",
+            "make {event} on {date}",
+            "have the {event} on {date}",
+            "have {event} on {date}"
+          ]
+        },
+        {
+          "name": "RenameEventIntent",
+          "slots": [
+            {
+              "name": "event",
+              "type": "EventPhrase"
+            },
+            {
+              "name": "newName",
+              "type": "EventPhrase"
+            }
+          ],
+          "samples": [
+            "rename the {event} to {newName}",
+            "rename my {event} to {newName}",
+            "rename our {event} to {newName}",
+            "rename {event} to {newName}",
+            "change the {event} to {newName}",
+            "change the {event} instead {newName}",
+            "change my {event} to {newName}",
+            "change my {event} instead {newName}",
+            "change our {event} to {newName}",
+            "change our {event} instead {newName}",
+            "change {event} to {newName}",
+            "change {event} instead {newName}",
+            "call the {event} to {newName}",
+            "call the {event} instead {newName}",
+            "call my {event} to {newName}",
+            "call my {event} instead {newName}",
+            "call our {event} to {newName}",
+            "call our {event} instead {newName}",
+            "call {event} to {newName}",
+            "call {event} instead {newName}",
+            "change the name of the {event} to {newName}",
+            "change the name of {event} to {newName}"
+          ]
+        },
+        {
+          "name": "CancelEventIntent",
+          "slots": [
+            {
+              "name": "event",
+              "type": "EventPhrase"
+            },
+            {
+              "name": "onDate",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "cancel the {event}",
+            "cancel my {event}",
+            "cancel our {event}",
+            "cancel {event}",
+            "delete the {event}",
+            "delete my {event}",
+            "delete our {event}",
+            "delete {event}",
+            "remove the {event}",
+            "remove my {event}",
+            "remove our {event}",
+            "remove {event}",
+            "cancel the {event} on {onDate}",
+            "cancel the {event} for {onDate}",
+            "cancel my {event} on {onDate}",
+            "cancel my {event} for {onDate}",
+            "cancel our {event} on {onDate}",
+            "cancel our {event} for {onDate}",
+            "cancel {event} on {onDate}",
+            "cancel {event} for {onDate}",
+            "delete the {event} on {onDate}",
+            "delete the {event} for {onDate}",
+            "delete my {event} on {onDate}",
+            "delete my {event} for {onDate}",
+            "delete our {event} on {onDate}",
+            "delete our {event} for {onDate}",
+            "delete {event} on {onDate}",
+            "delete {event} for {onDate}",
+            "remove the {event} on {onDate}",
+            "remove the {event} for {onDate}",
+            "remove my {event} on {onDate}",
+            "remove my {event} for {onDate}",
+            "remove our {event} on {onDate}",
+            "remove our {event} for {onDate}",
+            "remove {event} on {onDate}",
+            "remove {event} for {onDate}",
+            "cancel the {event} {onDate}",
+            "cancel my {event} {onDate}",
+            "cancel our {event} {onDate}",
+            "cancel {event} {onDate}",
+            "delete the {event} {onDate}",
+            "delete my {event} {onDate}",
+            "delete our {event} {onDate}",
+            "delete {event} {onDate}",
+            "remove the {event} {onDate}",
+            "remove my {event} {onDate}",
+            "remove our {event} {onDate}",
+            "remove {event} {onDate}",
+            "remove the {event} from the calendar",
+            "remove the {event} off the calendar",
+            "remove my {event} from the calendar",
+            "remove my {event} off the calendar",
+            "remove our {event} from the calendar",
+            "remove our {event} off the calendar",
+            "remove {event} from the calendar",
+            "remove {event} off the calendar",
+            "take the {event} from the calendar",
+            "take the {event} off the calendar",
+            "take my {event} from the calendar",
+            "take my {event} off the calendar",
+            "take our {event} from the calendar",
+            "take our {event} off the calendar",
+            "take {event} from the calendar",
+            "take {event} off the calendar",
+            "cancel the {event} event",
+            "cancel the {event} appointment",
+            "delete the {event} event",
+            "delete the {event} appointment",
+            "remove the {event} event",
+            "remove the {event} appointment"
+          ]
+        },
+        {
+          "name": "FollowUpIntent",
+          "slots": [
+            {
+              "name": "who",
+              "type": "Person"
+            },
+            {
+              "name": "date",
+              "type": "AMAZON.DATE"
+            },
+            {
+              "name": "time",
+              "type": "AMAZON.TIME"
+            },
+            {
+              "name": "endTime",
+              "type": "AMAZON.TIME"
+            }
+          ],
+          "samples": [
+            "{who}",
+            "for {who}",
+            "it's for {who}",
+            "it is for {who}",
+            "{time}",
+            "at {time}",
+            "it's at {time}",
+            "it is at {time}",
+            "{date}",
+            "on {date}",
+            "for {date}",
+            "to {date}",
+            "to {time}",
+            "{date} at {time}",
+            "on {date} at {time}",
+            "to {date} at {time}",
+            "from {time} to {endTime}",
+            "{date} from {time} to {endTime}"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        }
+      ],
+      "types": [
+        {
+          "name": "Person",
+          "values": [
+            {
+              "name": {
+                "value": "kerem",
+                "synonyms": [
+                  "kerem's",
+                  "karem",
+                  "kareem",
+                  "care em",
+                  "carem",
+                  "kerim"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "kenzie",
+                "synonyms": [
+                  "kenzie's",
+                  "kenz",
+                  "kenzi",
+                  "kensie",
+                  "mckenzie",
+                  "kenzy"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "both",
+                "synonyms": [
+                  "both of us",
+                  "us",
+                  "the two of us",
+                  "everyone",
+                  "everybody",
+                  "both of them",
+                  "the house",
+                  "the household",
+                  "our",
+                  "we",
+                  "the both of us"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "me",
+                "synonyms": [
+                  "my",
+                  "myself",
+                  "mine",
+                  "i"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ListName",
+          "values": [
+            {
+              "name": {
+                "value": "groceries",
+                "synonyms": [
+                  "grocery",
+                  "grocery list",
+                  "food",
+                  "the store"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "shopping",
+                "synonyms": [
+                  "shopping list"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "costco"
+              }
+            },
+            {
+              "name": {
+                "value": "target"
+              }
+            },
+            {
+              "name": {
+                "value": "trader joe's"
+              }
+            },
+            {
+              "name": {
+                "value": "whole foods"
+              }
+            },
+            {
+              "name": {
+                "value": "packing"
+              }
+            },
+            {
+              "name": {
+                "value": "hardware"
+              }
+            },
+            {
+              "name": {
+                "value": "pharmacy"
+              }
+            },
+            {
+              "name": {
+                "value": "gifts"
+              }
+            },
+            {
+              "name": {
+                "value": "christmas"
+              }
+            },
+            {
+              "name": {
+                "value": "household"
+              }
+            },
+            {
+              "name": {
+                "value": "wish list"
+              }
+            },
+            {
+              "name": {
+                "value": "cleaning"
+              }
+            },
+            {
+              "name": {
+                "value": "pet"
+              }
+            },
+            {
+              "name": {
+                "value": "dog"
+              }
+            },
+            {
+              "name": {
+                "value": "baby"
+              }
+            },
+            {
+              "name": {
+                "value": "party"
+              }
+            },
+            {
+              "name": {
+                "value": "camping"
+              }
+            },
+            {
+              "name": {
+                "value": "home depot"
+              }
+            },
+            {
+              "name": {
+                "value": "amazon"
+              }
+            },
+            {
+              "name": {
+                "value": "errands"
+              }
+            }
+          ]
+        },
+        {
+          "name": "TaskPhrase",
+          "values": [
+            {
+              "name": {
+                "value": "take out the trash"
+              }
+            },
+            {
+              "name": {
+                "value": "do the laundry"
+              }
+            },
+            {
+              "name": {
+                "value": "call mom"
+              }
+            },
+            {
+              "name": {
+                "value": "pay rent"
+              }
+            },
+            {
+              "name": {
+                "value": "pay the electric bill"
+              }
+            },
+            {
+              "name": {
+                "value": "book a vet appointment"
+              }
+            },
+            {
+              "name": {
+                "value": "clean the bathroom"
+              }
+            },
+            {
+              "name": {
+                "value": "vacuum the living room"
+              }
+            },
+            {
+              "name": {
+                "value": "water the plants"
+              }
+            },
+            {
+              "name": {
+                "value": "walk the dog"
+              }
+            },
+            {
+              "name": {
+                "value": "renew the car registration"
+              }
+            },
+            {
+              "name": {
+                "value": "pick up dry cleaning"
+              }
+            },
+            {
+              "name": {
+                "value": "schedule an oil change"
+              }
+            },
+            {
+              "name": {
+                "value": "return the package"
+              }
+            },
+            {
+              "name": {
+                "value": "buy a birthday card"
+              }
+            },
+            {
+              "name": {
+                "value": "email the landlord"
+              }
+            },
+            {
+              "name": {
+                "value": "fold the clothes"
+              }
+            },
+            {
+              "name": {
+                "value": "change the sheets"
+              }
+            },
+            {
+              "name": {
+                "value": "wipe the counters"
+              }
+            },
+            {
+              "name": {
+                "value": "empty the dishwasher"
+              }
+            },
+            {
+              "name": {
+                "value": "meal prep"
+              }
+            },
+            {
+              "name": {
+                "value": "fix the sink"
+              }
+            },
+            {
+              "name": {
+                "value": "call the doctor"
+              }
+            },
+            {
+              "name": {
+                "value": "pick up the prescription"
+              }
+            },
+            {
+              "name": {
+                "value": "wash the car"
+              }
+            },
+            {
+              "name": {
+                "value": "send the invoice"
+              }
+            },
+            {
+              "name": {
+                "value": "study for the exam"
+              }
+            },
+            {
+              "name": {
+                "value": "clean out the fridge"
+              }
+            },
+            {
+              "name": {
+                "value": "take the recycling out"
+              }
+            },
+            {
+              "name": {
+                "value": "mop the kitchen floor"
+              }
+            },
+            {
+              "name": {
+                "value": "order more coffee filters"
+              }
+            },
+            {
+              "name": {
+                "value": "feed the cat"
+              }
+            },
+            {
+              "name": {
+                "value": "submit timesheet"
+              }
+            },
+            {
+              "name": {
+                "value": "cancel the gym membership"
+              }
+            },
+            {
+              "name": {
+                "value": "reply to the wedding invite"
+              }
+            },
+            {
+              "name": {
+                "value": "buy groceries"
+              }
+            },
+            {
+              "name": {
+                "value": "laundry"
+              }
+            },
+            {
+              "name": {
+                "value": "dishes"
+              }
+            },
+            {
+              "name": {
+                "value": "trash"
+              }
+            },
+            {
+              "name": {
+                "value": "rent"
+              }
+            }
+          ]
+        },
+        {
+          "name": "ItemPhrase",
+          "values": [
+            {
+              "name": {
+                "value": "milk"
+              }
+            },
+            {
+              "name": {
+                "value": "eggs"
+              }
+            },
+            {
+              "name": {
+                "value": "bread"
+              }
+            },
+            {
+              "name": {
+                "value": "butter"
+              }
+            },
+            {
+              "name": {
+                "value": "paper towels"
+              }
+            },
+            {
+              "name": {
+                "value": "toilet paper"
+              }
+            },
+            {
+              "name": {
+                "value": "dish soap"
+              }
+            },
+            {
+              "name": {
+                "value": "laundry detergent"
+              }
+            },
+            {
+              "name": {
+                "value": "bananas"
+              }
+            },
+            {
+              "name": {
+                "value": "chicken breast"
+              }
+            },
+            {
+              "name": {
+                "value": "olive oil"
+              }
+            },
+            {
+              "name": {
+                "value": "coffee"
+              }
+            },
+            {
+              "name": {
+                "value": "oat milk"
+              }
+            },
+            {
+              "name": {
+                "value": "greek yogurt"
+              }
+            },
+            {
+              "name": {
+                "value": "avocados"
+              }
+            },
+            {
+              "name": {
+                "value": "trash bags"
+              }
+            },
+            {
+              "name": {
+                "value": "shampoo"
+              }
+            },
+            {
+              "name": {
+                "value": "toothpaste"
+              }
+            },
+            {
+              "name": {
+                "value": "dog food"
+              }
+            },
+            {
+              "name": {
+                "value": "cat litter"
+              }
+            },
+            {
+              "name": {
+                "value": "sparkling water"
+              }
+            },
+            {
+              "name": {
+                "value": "frozen pizza"
+              }
+            },
+            {
+              "name": {
+                "value": "rice"
+              }
+            },
+            {
+              "name": {
+                "value": "pasta"
+              }
+            },
+            {
+              "name": {
+                "value": "tomato sauce"
+              }
+            },
+            {
+              "name": {
+                "value": "ground beef"
+              }
+            },
+            {
+              "name": {
+                "value": "salmon"
+              }
+            },
+            {
+              "name": {
+                "value": "spinach"
+              }
+            },
+            {
+              "name": {
+                "value": "apples"
+              }
+            },
+            {
+              "name": {
+                "value": "cheddar cheese"
+              }
+            },
+            {
+              "name": {
+                "value": "sunscreen"
+              }
+            },
+            {
+              "name": {
+                "value": "phone charger"
+              }
+            },
+            {
+              "name": {
+                "value": "batteries"
+              }
+            },
+            {
+              "name": {
+                "value": "light bulbs"
+              }
+            },
+            {
+              "name": {
+                "value": "aluminum foil"
+              }
+            },
+            {
+              "name": {
+                "value": "zip lock bags"
+              }
+            },
+            {
+              "name": {
+                "value": "hand soap"
+              }
+            },
+            {
+              "name": {
+                "value": "ice cream"
+              }
+            },
+            {
+              "name": {
+                "value": "orange juice"
+              }
+            },
+            {
+              "name": {
+                "value": "tortillas"
+              }
+            },
+            {
+              "name": {
+                "value": "milk and eggs"
+              }
+            },
+            {
+              "name": {
+                "value": "salt and pepper"
+              }
+            },
+            {
+              "name": {
+                "value": "mac and cheese"
+              }
+            }
+          ]
+        },
+        {
+          "name": "EventPhrase",
+          "values": [
+            {
+              "name": {
+                "value": "dentist"
+              }
+            },
+            {
+              "name": {
+                "value": "dinner with mom"
+              }
+            },
+            {
+              "name": {
+                "value": "doctor's appointment"
+              }
+            },
+            {
+              "name": {
+                "value": "yoga class"
+              }
+            },
+            {
+              "name": {
+                "value": "date night"
+              }
+            },
+            {
+              "name": {
+                "value": "movie night"
+              }
+            },
+            {
+              "name": {
+                "value": "work"
+              }
+            },
+            {
+              "name": {
+                "value": "haircut"
+              }
+            },
+            {
+              "name": {
+                "value": "vet appointment"
+              }
+            },
+            {
+              "name": {
+                "value": "game night"
+              }
+            },
+            {
+              "name": {
+                "value": "brunch with friends"
+              }
+            },
+            {
+              "name": {
+                "value": "flight to new york"
+              }
+            },
+            {
+              "name": {
+                "value": "parent teacher conference"
+              }
+            },
+            {
+              "name": {
+                "value": "birthday party"
+              }
+            },
+            {
+              "name": {
+                "value": "team meeting"
+              }
+            },
+            {
+              "name": {
+                "value": "gym"
+              }
+            },
+            {
+              "name": {
+                "value": "farmers market"
+              }
+            },
+            {
+              "name": {
+                "value": "cleaning day"
+              }
+            },
+            {
+              "name": {
+                "value": "grocery run"
+              }
+            },
+            {
+              "name": {
+                "value": "therapy"
+              }
+            },
+            {
+              "name": {
+                "value": "oil change"
+              }
+            },
+            {
+              "name": {
+                "value": "concert"
+              }
+            },
+            {
+              "name": {
+                "value": "soccer practice"
+              }
+            },
+            {
+              "name": {
+                "value": "book club"
+              }
+            },
+            {
+              "name": {
+                "value": "wedding"
+              }
+            },
+            {
+              "name": {
+                "value": "lunch with kenzie"
+              }
+            },
+            {
+              "name": {
+                "value": "call with the landlord"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

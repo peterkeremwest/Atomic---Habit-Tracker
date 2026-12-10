@@ -6,10 +6,13 @@ import { toast, onLongPress, closeSheet, openSheet, esc, setUndoHandler, openIte
 import * as Today from './views/today.js';
 import * as Habits from './views/habits.js';
 import * as Calendar from './views/calendar.js';
+import * as Board from './views/board.js';
 import * as Review from './views/review.js';
 import * as Elements from './views/elements.js';
 import * as System from './views/system.js';
 import * as Notes from './views/notes.js';
+import * as Cleaning from './views/cleaning.js';
+import * as Chores from './chores.js';
 import { openEditor, openMenu, openRenameCategory, openHelp, openSearch } from './views/sheets.js';
 import { openAccount, askSignOut } from './views/account.js';
 import * as Sync from './sync.js';
@@ -18,13 +21,14 @@ import * as Shared from './shared.js';
 import { openSharedMenu, openJoin } from './views/shared.js';
 import { cloudReady } from './config.js';
 
-const ROUTES = { today: Today, notes: Notes, calendar: Calendar, review: Review, habits: Habits, elements: Elements, sys: System };
+const ROUTES = { today: Today, notes: Notes, calendar: Calendar, review: Review, habits: Habits, elements: Elements, sys: System, cleaning: Cleaning, board: Board };
 const main = document.querySelector('main');
 const quick = document.querySelector('.quick');
 const daybar = document.getElementById('daybar');
 let installPrompt = null;
 let justChecked = null;
 let renderedDay = M.todayKey();
+let householdAsked = false; // the board asks for the other person's items once when it first shows, then every minute
 
 function applySettings() {
   document.documentElement.dataset.theme = S.settings.theme;
@@ -39,12 +43,20 @@ function render() {
   daybar.innerHTML = route === 'today' ? Today.renderTop() : '';
   main.innerHTML = ROUTES[route].render({ just: justChecked, canInstall: !!installPrompt });
   justChecked = null;
+  // the fridge board fills the whole screen in its own look: no header, tabs, typing box or scanlines
+  const board = route === 'board';
+  document.body.classList.toggle('board-on', board);
+  if (board) {
+    document.querySelector('meta[name=theme-color]').content = '#050b1d'; Board.tick(); Board.afterRender(main);
+    if (!householdAsked) { householdAsked = true; Sync.fetchHousehold().then(ok => { if (ok && S.ui.route === 'board') render(); }).catch(() => {}); }
+  }
+  keepAwake(board);
   window.scrollTo(0, scroll);
   quick.classList.toggle('hidden', route !== 'today');
   const input = quick.querySelector('input');
   input.placeholder = S.ui.date === M.todayKey() ? 'add a task, habit or list…' : `add to ${M.prettyDate(S.ui.date)}…`;
   document.querySelectorAll('nav.tabs a').forEach(a => {
-    const on = a.dataset.route === (route === 'review' ? 'calendar' : route);
+    const on = a.dataset.route === (route === 'review' ? 'calendar' : route === 'cleaning' ? 'today' : route);
     a.classList.toggle('on', on);
     on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   });
@@ -54,6 +66,8 @@ function go() {
   const r = location.hash.replace(/^#\/?/, '') || 'today';
   const join = r.match(/^join\/([A-Za-z0-9]+)/); // a link someone sent to share a list: #/join/CODE
   if (join) { history.replaceState(null, '', '#/today'); S.ui.route = 'today'; render(); openJoin(join[1]); return; }
+  // a tablet set up as the fridge board opens straight to it (the kiosk app loads the plain address)
+  if (!location.hash.replace(/^#\/?/, '') && Board.isOn()) { history.replaceState(null, '', '#/board'); S.ui.route = 'board'; window.scrollTo(0, 0); render(); return; }
   S.ui.route = ROUTES[r] ? r : 'today';
   window.scrollTo(0, 0);
   render();
@@ -140,6 +154,37 @@ const actions = {
   calprev() { S.ui.calMonth = shiftMonth(S.ui.calMonth, -1); render(); },
   calnext() { S.ui.calMonth = shiftMonth(S.ui.calMonth, 1); render(); },
   calthis() { S.ui.calMonth = M.todayKey().slice(0, 7); render(); },
+  // ---------- the fridge board ----------
+  boardon() { Board.setSettings({ on: true }); location.hash = '#/board'; Board.refreshWeather(render); },
+  boardoff() { closeSheet(); Board.setSettings({ on: false }); location.hash = '#/today'; toast('this device is a regular screen again'); },
+  boardsys() { closeSheet(); location.hash = '#/sys'; },
+  boardtab(d) { Board.setSettings({ tab: d.tab }); render(); },
+  boardday(d) { S.ui.boardDay = d.date === M.todayKey() ? null : d.date; if (d.date.slice(0, 7) !== (S.ui.boardMonth || M.todayKey().slice(0, 7))) S.ui.boardMonth = d.date.slice(0, 7); render(); },
+  boardtoday() { S.ui.boardDay = null; S.ui.boardMonth = null; render(); },
+  boardmonth(d) { S.ui.boardMonth = shiftMonth(S.ui.boardMonth || M.todayKey().slice(0, 7), Number(d.n)); render(); },
+  async boardcheck(d) {
+    if (d.date > M.todayKey()) return toast("can't check off a future day");
+    const r = await A.undoable('ccheck', () => Chores.toggle(d.id, d.date, Board.creditFor(d.id, d.date)));
+    if (r) toast(`${r.done ? 'checked' : 'unchecked'} · ${r.chore.text}`, { undo: true });
+  },
+  boardfilter(d) { Board.setSettings({ [d.key]: !Board.settings()[d.key] }); render(); },
+  boardpage(d) { S.ui.boardPage = d.key; Board.showPage(d.key); },
+  // v0.3.0: check off from the board's plan and list pages (your own items and shared list items only)
+  async boarditem(d) {
+    if (d.date > M.todayKey()) return toast("can't check off a future day");
+    const a = S.atoms.find(x => x.id === d.id);
+    if (!a) return toast('only your own items can be checked off here');
+    await A.toggle(d.id, d.date);
+  },
+  async boardsitem(d) { await Shared.toggleItem(d.id); },
+  async boardlitem(d) { await A.toggleListItem(d.atom, d.id); },
+  boardmenu() {
+    openSheet(Board.settingsSheet(), root => {
+      root.querySelectorAll('[data-action]').forEach(b => { b.onclick = e => { e.preventDefault(); actions[b.dataset.action]?.(b.dataset); }; });
+      const f = root.querySelector('#bset');
+      f.addEventListener('submit', e => { e.preventDefault(); Board.setSettings({ home: f.home.value, second: f.second.value }); closeSheet(); render(); Board.refreshWeather(render); });
+    });
+  },
   edit: d => openEditor(d.id),
   menu: d => openMenu(d.id),
   filter(d) { S.ui.filterEl = d.el || null; render(); },
@@ -227,6 +272,21 @@ const actions = {
   },
   itemlinkrm: d => saveItemLink(d, ''),
   smenu: d => openSharedMenu(d.id),
+  // v0.2.9: the cleaning schedule
+  async ccheck(d) {
+    if (d.date > M.todayKey()) return toast("can't check off a future day");
+    const r = await A.undoable('ccheck', () => Chores.toggle(d.id, d.date));
+    if (r) toast(`${r.done ? 'checked' : 'unchecked'} · ${r.chore.text}`, { undo: true });
+  },
+  gocleaning(d) { S.ui.cleanWeek = M.weekStart(d.date || M.todayKey()); location.hash = '#/cleaning'; },
+  cweekprev() { S.ui.cleanWeek = M.addDays(S.ui.cleanWeek || M.weekStart(M.todayKey()), -7); render(); },
+  cweeknext() { S.ui.cleanWeek = M.addDays(S.ui.cleanWeek || M.weekStart(M.todayKey()), 7); render(); },
+  cweekthis() { S.ui.cleanWeek = M.weekStart(M.todayKey()); render(); },
+  cwho(d) { S.ui.cleanWho = d.who === 'all' ? 'all' : Number(d.who); render(); },
+  cedit: d => Cleaning.openChore(d.id),
+  cadd: () => Cleaning.openChore(),
+  cmenu: () => Cleaning.openMenu(),
+  csetup: () => Cleaning.openSetup(),
   joinshared: () => openJoin(),
   lowonly() { S.ui.lowOnly = !S.ui.lowOnly; render(); },
   async day(d) {
@@ -301,6 +361,14 @@ main.addEventListener('change', async e => {
   const t = e.target;
   if (t.dataset.action === 'theme') await A.setSettings({ theme: t.value });
   if (t.dataset.action === 'scanlines') await A.setSettings({ scanlines: t.checked });
+  if (t.dataset.action === 'boardshare') {
+    const want = t.checked;
+    try {
+      const on = await Sync.setHouseholdShare(want);
+      await A.setSettings({ boardShare: on });
+      toast(on ? 'your day now shows on the fridge board' : 'your items are off the fridge board');
+    } catch (err) { t.checked = !want; toast(err.message || "couldn't change that, try again"); }
+  }
   if (t.dataset.action === 'sharedname') {
     await A.setSettings({ sharedName: t.value.trim() });
     await Shared.touchLists(); // so the other person sees the new name
@@ -475,6 +543,27 @@ function checkDay() {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkDay(); });
 setInterval(() => { checkDay(); if (S.ui.route === 'today' && S.ui.date === M.todayKey() && !document.getElementById('sheet').open) render(); }, 60000);
 
+// the fridge board: clocks every 20 s; every minute fetch the other phones' changes, the weather (it keeps its own 30-minute pace) and redraw
+setInterval(() => { if (S.ui.route === 'board') Board.tick(); }, 20000);
+setInterval(() => {
+  if (S.ui.route !== 'board' || document.visibilityState !== 'visible') return;
+  Sync.syncNow().catch(() => {});
+  Sync.fetchHousehold().then(ok => { if (ok && S.ui.route === 'board' && !document.getElementById('sheet').open) render(); }).catch(() => {});
+  Board.refreshWeather(render);
+  if (!document.getElementById('sheet').open) render();
+}, 60000);
+// keep the tablet's screen on while the board is showing (the browser lets go of this whenever the page is hidden)
+let wakeLock = null;
+async function keepAwake(on) {
+  try {
+    if (on && !wakeLock && navigator.wakeLock && document.visibilityState === 'visible') {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch { wakeLock = null; /* not supported or not allowed: the kiosk app's own setting covers it */ }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.ui.route === 'board') keepAwake(true); });
+
 window.addEventListener('hashchange', go);
 onChange(render);
 
@@ -486,9 +575,11 @@ onChange(render);
     return;
   }
   await Auth.loadAuth().catch(() => {});
+  await Shared.loadFeatures();
   paintStatus();
   typeTitle();
   go();
+  if (Board.isOn()) Board.refreshWeather(render);
   Sync.onStatus(() => { if (S.ui.route === 'sys') render(); });
   Sync.start().catch(err => console.warn('sync start failed', err));
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
